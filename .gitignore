@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# Project-specific
+trajectory*.jsonl
+memory/
+saves/
+games/
+*.log
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+
+# Additional ignores for clean repo
+memory/
+trajectory*.jsonl
+saves/
+games/
+*.log

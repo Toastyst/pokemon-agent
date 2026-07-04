@@ -1,0 +1,546 @@
+{
+  "game": "Pokemon Red",
+  "format_version": "1.0",
+  "description": "State-driven walkthrough guide",
+  "steps": [
+    {
+      "id": "EXIT_REDS_HOUSE_2F",
+      "description": "Exit Red's House 2F via the stairs to 1F",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Red's House 2F",
+        "flags.has_pokedex": false,
+        "party": "empty"
+      },
+      "completion_conditions": {
+        "map_name": "Red's House 1F"
+      },
+      "hints": [
+        "Stairs are at the top-right of the room (approximately x=7, y=1)",
+        "Walk onto the S tile \u2014 it's a regular walkable tile. The warp fires automatically when you step on it.",
+        "After stepping on the stairs, wait a frame or two for the transition to fire."
+      ],
+      "target_position": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": "EXIT_REDS_HOUSE_1F",
+      "description": "Exit Red's House 1F to Pallet Town via the south doormat",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Red's House 1F",
+        "flags.has_pokedex": false,
+        "party": "empty"
+      },
+      "completion_conditions": {
+        "map_name": "Pallet Town"
+      },
+      "hints": [
+        "Navigate to the S tiles (doormats) at the bottom of the room",
+        "Stand on the S tile, then keep walking south \u2014 the warp fires when you step off the tile in the exit direction.",
+        "The S tile is regular floor. The exit triggers by walking south off it, not by stepping onto it."
+      ],
+      "target_position": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "WALK_TO_OAK_TRIGGER",
+      "description": "Navigate to the north edge of Pallet Town to trigger the Oak encounter",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Pallet Town",
+        "flags.has_pokedex": false,
+        "party": "empty"
+      },
+      "completion_conditions": {
+        "map_name": "Oak's Lab"
+      },
+      "hints": [
+        "Navigate around the buildings to reach the north edge of the map.",
+        "The passage between buildings is at x=8 \u2014 go right from the entry point, then navigate north through the gap.",
+        "Grass tiles at y=1 (around x=10-11) trigger Oak's encounter.",
+        "Avoid the S tile at (5,5) which leads back to Red's House."
+      ],
+      "target_position": [
+        10,
+        1
+      ]
+    },
+    {
+      "id": "CHOOSE_STARTER",
+      "description": "Pick your first Pokemon! There are three Poke Balls on the table. Check each one to see what's inside, then choose the one you want.",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Oak's Lab",
+        "party": "empty"
+      },
+      "completion_conditions": {
+        "party": "nonempty"
+      },
+      "hints": [
+        "\u2605 THIS IS IT \u2014 your first Pokemon! The most exciting moment in the game!",
+        "There are 3 Poke Balls on the table. The GPS will guide you to each one.",
+        "At each ball: face toward it, press A, read the dialog to see what Pokemon is inside.",
+        "If it's NOT the one you want, press B to say NO. The dialog will close.",
+        "When you find the one YOU want, press A to say YES!",
+        "After saying YES, press B to advance through Oak's narration. Press B to skip nickname. If all balls have been checked move to the tile below the one that contains the starter Pokemon you want and press A."
+      ]
+    },
+    {
+      "id": "RIVAL_BATTLE_1",
+      "description": "Defeat your rival's Pokemon in the first battle",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Oak's Lab",
+        "party": "nonempty",
+        "battle.in_battle": false
+      },
+      "completion_conditions": {
+        "battle.in_battle": false
+      },
+      "hints": [
+        "Walk south toward the exit door. The rival will block your path and challenge you.",
+        "Battle: use your starter's level 5 move (Tackle/Scratch/Vine Whip/Water Gun). Keep HP above 5.",
+        "After winning, Oak tells you to go to Viridian City Mart to pick up his parcel."
+      ]
+    },
+    {
+      "id": "EXIT_OAKS_LAB",
+      "description": "Leave Oak's Lab and return to Pallet Town",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Oak's Lab",
+        "party": "nonempty",
+        "battle.in_battle": false
+      },
+      "completion_conditions": {
+        "map_name": "Pallet Town"
+      },
+      "hints": [
+        "Walk south through the lab to the exit doormat at the bottom.",
+        "The exit is at the south wall \u2014 stand on the doormat tile, then continue walking south to trigger the warp.",
+        "You'll arrive in Pallet Town."
+      ]
+    },
+    {
+      "id": "ROUTE_1_NORTH",
+      "description": "Leave Pallet Town and travel north on Route 1 to Viridian City",
+      "category": "story",
+      "start_conditions": {
+        "party": "nonempty",
+        "flags.has_pokedex": false
+      },
+      "completion_conditions": {
+        "map_name": "Viridian City"
+      },
+      "hints": [
+        "Head north through Pallet Town to Route 1, then continue north to Viridian City.",
+        "Route 1 has wild Pidgey and Rattata \u2014 they are weak, you can battle or avoid."
+      ]
+    },
+    {
+      "id": "VIRIDIAN_CENTER",
+      "description": "Heal at the Viridian City Pokemon Center",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Viridian City",
+        "party": "nonempty"
+      },
+      "completion_conditions": {
+        "map_name": "Viridian Pokecenter",
+        "party": "health=100%"
+      },
+      "hints": [
+        "Step 1: Find the Pokemon Center in southwest Viridian City \u2014 look for a building with a warp tile near Route 1.",
+        "Step 2: Walk onto the warp tile inside the door to enter the Pokemon Center.",
+        "Step 3: Once INSIDE, walk north toward the counter. The nurse (NPC 0x29) is behind the counter.",
+        "Step 4: COUNTER NPC: Stand on the walkable tile directly below the counter (# above you), face up, press A to interact.",
+        "Step 5: Advance through her dialog (press A repeatedly) until your Pokemon are healed.",
+        "Step 6: After healing, walk south to the doormat and press down to exit."
+      ]
+    },
+    {
+      "id": "VIRIDIAN_MART",
+      "description": "Get Oak's Parcel from the Viridian City Mart",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Viridian City",
+        "party": "nonempty"
+      },
+      "completion_conditions": {
+        "flags.has_oaks_parcel": true
+      },
+      "hints": [
+        "Step 0: Leave the Pokemon Center",
+        "Step 1: Find the Viridian Mart in southeast Viridian City \u2014 look for a building with a warp/door tile.",
+        "Step 2: Enter the building and walk toward the counter at the back.",
+        "Step 3: COUNTER NPC: Stand on the walkable tile directly below the counter (# above you), face up, press A to interact.",
+        "Step 4: The clerk gives you Oak's Parcel.",
+        "Step 5: After this, has_oaks_parcel becomes true."
+      ],
+      "state_conditions": {
+        "map_name": "Viridian Pokecenter",
+        "flags.has_oaks_parcel": false
+      }
+    },
+    {
+      "id": "Leave the Viridian Pokemon Center",
+      "description": "New step description",
+      "category": "story",
+      "state_conditions": {
+        "map_name": "Viridian Pokecenter"
+      },
+      "completion_conditions": {
+        "map_name": "Viridian City"
+      },
+      "hints": []
+    },
+    {
+      "id": "DELIVER_PARCEL",
+      "description": "Deliver Oak's Parcel to Professor Oak in Pallet Town",
+      "category": "story",
+      "start_conditions": {
+        "flags.has_oaks_parcel": true,
+        "party": "nonempty"
+      },
+      "completion_conditions": {
+        "map_name": "Oaks Lab",
+        "flags.has_pokedex": true
+      },
+      "hints": [
+        "Exit the Mart by walking down off the doormat tiles as usual.",
+        "The ledge on the south part of Viridian (directly south of the mart) can be jumped north -> south.",
+        "Travel south from Viridian City through Route 1 to Pallet Town.",
+        "Go to Oak's Lab in Pallet Town.",
+        "Talk to Oak inside the lab (face him, press A).",
+        "He takes the parcel and gives you the Pokedex!",
+        "After delivery: Mart items unlock, Viridian north exit opens, trading enabled."
+      ],
+      "state_conditions": {
+        "flags.has_oaks_parcel": true
+      }
+    },
+    {
+      "id": "RETURN_TO_VIRIDIAN",
+      "description": "Travel from Pallet Town back to Viridian City to prepare for catching Pokemon",
+      "category": "story",
+      "start_conditions": {
+        "flags.has_pokedex": true,
+        "party": "nonempty"
+      },
+      "completion_conditions": {
+        "map_name": "Viridian City"
+      },
+      "hints": [
+        "Exit Oak's Lab through the south doormat.",
+        "Travel south from Pallet Town through Route 1 to Viridian City.",
+        "The ledge south of the mart in Viridian can be jumped (hop) to skip the long path around it.",
+        "You need to heal, buy Poke Balls, and then catch a Pokemon before the forest."
+      ],
+      "state_conditions": {
+        "flags.has_pokedex": true
+      }
+    },
+    {
+      "id": "HEAL_AT_VIRIDIAN_PC",
+      "description": "Heal your party at the Viridian City Pokemon Center",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Viridian City",
+        "flags.has_pokedex": true
+      },
+      "completion_conditions": {
+        "map_name": "Viridian Pokecenter"
+      },
+      "hints": [
+        "The Pokemon Center is in the northwest part of Viridian City (look for the building with a warp/door tile).",
+        "Enter and talk to the nurse at the counter to heal your party.",
+        "Heal to full HP before attempting to catch Pokemon."
+      ],
+      "state_conditions": {
+        "map_name": "Viridian City"
+      }
+    },
+    {
+      "id": "HEAL_AT_VIRIDIAN_PC_2",
+      "description": "Exit the Viridian Pokemon Center after healing",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Viridian Pokecenter"
+      },
+      "completion_conditions": {
+        "map_name": "Viridian City"
+      },
+      "hints": [
+        "Exit the Pokemon Center by walking down off the doormat tiles.",
+        "You should now be in Viridian City with a healed party."
+      ]
+    },
+    {
+      "id": "BUY_POKEBALLS",
+      "description": "Buy Poke Balls from Viridian City Mart to prepare for catching Pokemon",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Viridian City",
+        "flags.has_pokedex": true
+      },
+      "completion_conditions": {
+        "map_name": "Viridian Mart"
+      },
+      "hints": [
+        "The Mart is in the southeast part of Viridian City (look for the building with a warp/door tile).",
+        "Enter the Mart and walk toward the counter at the back.",
+        "COUNTER NPC: Stand on the walkable tile directly below the counter, face up, press A to interact.",
+        "Buy at least 5 Poke Balls (more if you can afford them).",
+        "Poke Balls are essential for catching wild Pokemon in Viridian Forest."
+      ],
+      "state_conditions": {
+        "map_name": "Viridian City"
+      }
+    },
+    {
+      "id": "EXIT_MART_AFTER_BUYING",
+      "description": "Exit the Viridian Mart after buying Poke Balls",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Viridian Mart"
+      },
+      "completion_conditions": {
+        "map_name": "Viridian City"
+      },
+      "hints": [
+        "Exit the Mart by walking down off the doormat tiles.",
+        "You should now be in Viridian City with Poke Balls ready."
+      ]
+    },
+    {
+      "id": "VIRIDIAN_FOREST",
+      "description": "Navigate through Viridian Forest to reach Pewter City",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Viridian City",
+        "flags.has_pokedex": true,
+        "badge_count": 0
+      },
+      "completion_conditions": {
+        "map_name": "Pewter City"
+      },
+      "hints": [
+        "Before entering the forest, you may want to catch a Pokemon in Viridian Forest or Route 22 (south of Viridian) using your Poke Balls.",
+        "Head north from Viridian City to Viridian Forest.",
+        "Forest has Bug-type Pokemon (Caterpie, Weedle) — good for grinding.",
+        "Navigate through the forest using collision map.",
+        "Exit north to Pewter City.",
+        "Train your Pokemon to at least level 10-12 before the gym."
+      ]
+    },
+    {
+      "id": "BOULDER_BADGE",
+      "description": "Defeat Brock at Pewter Gym to earn the Boulder Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Pewter City",
+        "flags.has_pokedex": true,
+        "badge_count": 0
+      },
+      "completion_conditions": {
+        "badge_count": 1
+      },
+      "hints": [
+        "Pewter Gym is in the center of town.",
+        "Brock uses Rock-type Pokemon (Geodude Lv12, Onix Lv14).",
+        "Fire moves are NOT super effective against Rock in Gen 1 (bug).",
+        "Water moves (if you chose Squirtle) are super effective.",
+        "If you chose Charmander, use Scratch \u2014 it still works.",
+        "Growl to lower enemy Attack, then attack.",
+        "After winning, receive Boulder Badge and TM34 (Bide)."
+      ]
+    },
+    {
+      "id": "ROUTE_3",
+      "description": "Travel Route 3 to Mt. Moon",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Pewter City",
+        "badge_count": 1
+      },
+      "completion_conditions": {
+        "map_name": "Mt. Moon"
+      },
+      "hints": [
+        "Head east from Pewter City to Route 3.",
+        "Route 3 has stronger wild Pokemon \u2014 be prepared.",
+        "Train your Pokemon before entering Mt. Moon."
+      ]
+    },
+    {
+      "id": "MT_MOON",
+      "description": "Navigate through Mt. Moon",
+      "category": "story",
+      "start_conditions": {
+        "map_name": "Mt. Moon",
+        "badge_count": 1
+      },
+      "completion_conditions": {
+        "map_name": "Route 4"
+      },
+      "hints": [
+        "Mt. Moon is a cave with Zubat, Geodude, and Clefairy.",
+        "Navigate through the cave using collision map.",
+        "Exit to Route 4 on the east side."
+      ]
+    },
+    {
+      "id": "CASCADE_BADGE",
+      "description": "Defeat Misty at Cerulean Gym to earn the Cascade Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Cerulean City",
+        "badge_count": 1
+      },
+      "completion_conditions": {
+        "badge_count": 2
+      },
+      "hints": [
+        "Cerulean City is north of Route 4.",
+        "Misty uses Water-type Pokemon (Staryu Lv18, Starmie Lv21).",
+        "Electric moves are super effective (if you caught a Pikachu).",
+        "Grass moves (Bulbasaur) are also super effective.",
+        "After winning, receive Cascade Badge and TM11 (Water Pulse)."
+      ]
+    },
+    {
+      "id": "THUNDER_BADGE",
+      "description": "Defeat Lt. Surge at Vermilion Gym to earn the Thunder Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Vermilion City",
+        "badge_count": 2
+      },
+      "completion_conditions": {
+        "badge_count": 3
+      },
+      "hints": [
+        "Vermilion City is south of Cerulean via Route 6.",
+        "Lt. Surge uses Electric-type Pokemon (Voltorb, Pikachu, Raichu).",
+        "Ground moves are super effective but rare in Gen 1.",
+        "Use physical attacks \u2014 Raichu is fast and hits hard."
+      ]
+    },
+    {
+      "id": "RAINBOW_BADGE",
+      "description": "Defeat Erika at Celadon Gym to earn the Rainbow Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Celadon City",
+        "badge_count": 3
+      },
+      "completion_conditions": {
+        "badge_count": 4
+      },
+      "hints": [
+        "Celadon City is west of Vermilion via Route 7.",
+        "Erika uses Grass-type Pokemon (Victreebel, Tangela, Vileplume).",
+        "Fire moves are super effective (Charmander line).",
+        "Ice and Flying moves also work well."
+      ]
+    },
+    {
+      "id": "SOUL_BADGE",
+      "description": "Defeat Koga at Fuchsia Gym to earn the Soul Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Fuchsia City",
+        "badge_count": 4
+      },
+      "completion_conditions": {
+        "badge_count": 5
+      },
+      "hints": [
+        "Fuchsia City is south of Celadon via Route 18.",
+        "Koga uses Poison-type Pokemon (Koffing, Muk, Weezing).",
+        "Psychic and Ground moves are super effective.",
+        "Psychic types are dominant in Gen 1."
+      ]
+    },
+    {
+      "id": "MARSH_BADGE",
+      "description": "Defeat Sabrina at Saffron Gym to earn the Marsh Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Saffron City",
+        "badge_count": 5
+      },
+      "completion_conditions": {
+        "badge_count": 6
+      },
+      "hints": [
+        "Saffron City is between Celadon, Vermilion, and Lavender.",
+        "Sabrina uses Psychic-type Pokemon (Abra, Kadabra, Alakazam).",
+        "Bug and Ghost moves are theoretically super effective.",
+        "In Gen 1, Ghost moves bug against Psychic \u2014 use strong physical attacks.",
+        "This is one of the hardest gyms."
+      ]
+    },
+    {
+      "id": "VOLCANO_BADGE",
+      "description": "Defeat Blaine at Cinnabar Gym to earn the Volcano Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Cinnabar Island",
+        "badge_count": 6
+      },
+      "completion_conditions": {
+        "badge_count": 7
+      },
+      "hints": [
+        "Cinnabar Island is south of Fuchsia via Route 19 (surf required).",
+        "Blaine uses Fire-type Pokemon (Growlithe, Ponyta, Rapidash).",
+        "Water and Rock moves are super effective.",
+        "If you chose Squirtle, this is straightforward."
+      ]
+    },
+    {
+      "id": "EARTH_BADGE",
+      "description": "Defeat Giovanni at Viridian Gym to earn the Earth Badge",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Viridian City",
+        "badge_count": 7
+      },
+      "completion_conditions": {
+        "badge_count": 8
+      },
+      "hints": [
+        "Viridian Gym is in Viridian City (where you started).",
+        "Giovanni uses Ground-type Pokemon (Rhyhorn, Dugtrio, Nidoqueen, Nidoking, Rhydon).",
+        "Water and Grass moves are super effective.",
+        "This is the final gym badge."
+      ]
+    },
+    {
+      "id": "ELITE_FOUR",
+      "description": "Defeat the Elite Four and become Champion",
+      "category": "battling",
+      "start_conditions": {
+        "map_name": "Indigo Plateau",
+        "badge_count": 8
+      },
+      "completion_conditions": {
+        "state_changed": true
+      },
+      "hints": [
+        "Travel to Indigo Plateau (north of Victory Road).",
+        "Elite Four members: Lorelei (Ice), Bruno (Fighting), Agatha (Ghost), Lance (Dragon).",
+        "Champion is your rival (Blue/Gary) with a strong team.",
+        "Recommended team level: 55-65.",
+        "Stock up on Potions, Revives, and Full Restores before entering.",
+        "Psychic types are very strong in Gen 1 \u2014 consider having one."
+      ]
+    }
+  ]
+}
